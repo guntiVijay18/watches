@@ -1,0 +1,19 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>current time</title>
+</head>
+<body>
+    <h3>CURRENT TIMER</h3>
+    <h1 id="myh1"></h1>
+    <script>
+        function display(){
+            var d= new Date();
+            document.getElementById("myh1").innerHTML=d.toLocaleTimeString();
+        }
+        setInterval(display,1000)
+    </script>
+    
+</body>
+</html>

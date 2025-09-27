@@ -1,0 +1,48 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js" integrity="sha512-HvOjJrdwNpDbkGJIG2ZNqDlVqMo77qbs4Me4cah0HoDrfhrbA+8SBlZn1KrvAQw7cILLPFJvdwIgphzQmMm+Pw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <title>stopwatch</title>
+</head>
+
+<body>
+    <h1 id="myid"></h1>
+    <button onclick="start()">start</button>
+    <button onclick="pause()">pause</button>
+    <button onclick="stop()">stop</button>
+    <script>
+        var sec = 0, min = 0, hrs = 0;
+        var timer;
+        function starttimer() {
+            sec++;
+            if (sec == 60) {
+                min++;
+                sec = 0;
+            }
+            if (min == 60) {
+                hrs++, min = 0, sec = 0;
+            }
+
+             document.getElementById("myid").innerHTML=`${hrs.toString().padStart(2,"0")}:${min.toString().padStart(2,"0")}:${sec.toString().padStart(2,"0")}`;
+        }
+
+        function start(){
+            timer=setInterval(starttimer,1000)
+        }
+        function pause(){
+            clearInterval(timer)
+        }
+        function stop(){
+            clearInterval(timer)
+            sec=0;
+            min=0;
+            hrs=0;
+        }
+    </script>
+</body>
+
+</html>
